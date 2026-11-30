@@ -25,3 +25,6 @@ https://www.gnu.org/licenses/lgpl-3.0.html and https://www.gnu.org/licenses/gpl-
 The source code of the exact libheif and libde265 versions shipped is in those
 projects' repositories, tagged by version; the version of libheif is shown at
 the bottom of the baresnap window.
+
+The full texts of the GNU LGPL 3.0 and GNU GPL 3.0 are included with this
+program in the licenses folder (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt).
