@@ -130,9 +130,21 @@ macOS app on a Mac. `python packaging/make_icon.py` redraws the icons.
 
 ## Privacy
 
+This program will not transfer any information to other networked systems
+unless specifically requested by the user or the person installing or
+operating it.
+
 baresnap makes no network connections. It reads the photos you pick, writes
 the clean copies where you choose, and keeps nothing else. It uses
 [Pillow](https://python-pillow.github.io/) to read and write images.
+
+## Uninstall
+
+baresnap is not installed into the system and changes no system settings.
+
+- **Windows:** delete `baresnap-windows.exe`.
+- **macOS:** drag `baresnap.app` from Applications to the Trash.
+- **From source:** `pip uninstall baresnap`.
 
 ## License
 
