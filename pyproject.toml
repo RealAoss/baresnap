@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baresnap"
+dynamic = ["version"]
+description = "A desktop app that removes location and other hidden metadata (EXIF, GPS, XMP, IPTC, PNG text) from photos before you share them, and can make them smaller."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "baresnap contributors" }]
+keywords = ["desktop", "privacy", "exif", "gps", "metadata", "photos", "strip", "xmp", "iptc"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: MacOS X",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Security",
+]
+dependencies = [
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+window = ["pywebview>=5"]
+
+[project.urls]
+Homepage = "https://github.com/RealAoss/baresnap"
+Source = "https://github.com/RealAoss/baresnap"
+Issues = "https://github.com/RealAoss/baresnap/issues"
+Changelog = "https://github.com/RealAoss/baresnap/blob/main/CHANGELOG.md"
+
+[project.scripts]
+baresnap = "baresnap.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+baresnap = ["ui/*.html"]
+
+[tool.setuptools.dynamic]
+version = { attr = "baresnap.__version__" }

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="baresnap-token" content="__BARESNAP_TOKEN__">
+<title>baresnap</title>
+<style>
+  :root { --bg:#f6f3f0; --card:#fff; --ink:#221c1a; --muted:#6f6560; --line:#e4dcd6;
+          --accent:#c2410c; --accent-ink:#fff; --good:#15803d; --bad:#b91c1c; --warn:#a16207;
+          --loc:#fee2e2; --loc-ink:#991b1b; --chip:#f3ede9; --okbg:#dcfce7; --okink:#166534; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161312; --card:#201b19; --ink:#ede7e3; --muted:#a59a94; --line:#352d2a;
+            --accent:#fb8a4c; --accent-ink:#1a0f0a; --good:#4ade80; --bad:#f87171; --warn:#fbbf24;
+            --loc:#4c1d1d; --loc-ink:#fecaca; --chip:#2a2321; --okbg:#173a24; --okink:#bbf7d0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 18px 28px 0; max-width: 1180px; margin: 0 auto; }
+  .brand { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  header .tag-line { color: var(--muted); }
+  header .tag-line .ar { display: inline-block; margin-left: 10px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px 28px 48px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 2px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .card .sub .ar { display: inline-block; margin-left: 10px; }
+  label { font-size: 14px; }
+  input[type=text], select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+                             border-radius: 9px; padding: 7px 10px; }
+  input[type=text] { width: 100%; }
+  input:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input[type=range] { accent-color: var(--accent); width: 160px; vertical-align: middle; }
+  input[type=radio], input[type=checkbox] { accent-color: var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; min-width: 200px; }
+  .btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 9px; cursor: pointer; border: 1px solid var(--line);
+         background: var(--card); color: var(--ink); white-space: nowrap; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn.small { padding: 3px 9px; font-size: 12px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .muted { color: var(--muted); } .ok { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .err { color: var(--bad); margin-top: 8px; }
+  .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; border-top: 0; white-space: nowrap; }
+  td.num { white-space: nowrap; }
+  td .file { font-weight: 600; word-break: break-word; }
+  td .folder { color: var(--muted); font-size: 12px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge.loc { background: var(--loc); color: var(--loc-ink); }
+  .badge.none { background: var(--chip); color: var(--muted); font-weight: 500; }
+  .badge.okb { background: var(--okbg); color: var(--okink); }
+  .coords { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 12.5px; margin-top: 3px; white-space: nowrap; }
+  dl.meta { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; }
+  dl.meta dt { color: var(--muted); font-size: 12px; padding-top: 1px; }
+  dl.meta dd { margin: 0; word-break: break-word; }
+  .chips span { display: inline-block; font-size: 12px; background: var(--chip); border-radius: 6px; padding: 1px 7px; margin: 2px 4px 2px 0; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 28px; }
+  .opts fieldset { border: 0; padding: 0; margin: 0; }
+  .opts legend { font-weight: 600; font-size: 14px; padding: 0; margin-bottom: 6px; }
+  .opts .line { display: flex; gap: 8px; align-items: baseline; margin: 4px 0; }
+  .opts .hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0 24px; }
+  .bar { height: 6px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 8px; display: none; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+  .summary { margin: 0 0 10px; font-size: 14px; }
+  .empty { color: var(--muted); padding: 22px; text-align: center; border: 2px dashed var(--line); border-radius: 12px; }
+  ul.limits { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; }
+  ul.limits li { margin: 3px 0; }
+  .browser-only { display: none; } body.browser .browser-only { display: block; } body.browser .window-only { display: none; }
+  @media (max-width: 760px) { header, main { padding-left: 14px; padding-right: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>bare</span>snap</div>
+  <div class="tag-line">Remove location and other hidden data from photos before you share them.<span dir="rtl" class="ar">أزل الموقع والبيانات المخفية من صورك قبل مشاركتها</span></div>
+</header>
+
+<main>
+  <!-- 1. PICK -->
+  <div class="card">
+    <h2>1 · Photos</h2>
+    <p class="sub">JPEG, PNG, WebP and TIFF. The originals are only read, never changed.<span dir="rtl" class="ar">اختر الصور</span></p>
+    <div class="row window-only">
+      <button class="btn primary" id="pick-files">Add photos…</button>
+      <button class="btn" id="pick-folder">Add a folder…</button>
+      <button class="btn" id="clear" disabled>Clear the list</button>
+      <span id="pick-status" class="muted"></span>
+    </div>
+    <div class="browser-only">
+      <div class="row">
+        <div class="grow"><input type="text" id="path-in" dir="auto" placeholder="Full path of a photo or a folder, e.g. C:\Users\you\Pictures\trip"></div>
+        <button class="btn primary" id="path-add">Add</button>
+        <button class="btn" id="clear2" disabled>Clear the list</button>
+      </div>
+      <p class="note">You are using baresnap in the browser, which has no file dialogs: type or paste the full path of a photo or a folder (one per line is fine too). <span id="pick-status2"></span></p>
+    </div>
+    <div class="bar" id="read-bar"><i></i></div>
+    <div id="skipped" class="note"></div>
+    <p class="note"><b>Not supported:</b> HEIC/HEIF (iPhone), AVIF, GIF, camera RAW and video. On an iPhone, share the photo as JPEG ("Most Compatible") first.</p>
+  </div>
+
+  <!-- 2. WHAT IS INSIDE -->
+  <div class="card">
+    <h2>2 · What the photos reveal</h2>
+    <p class="sub">Read from EXIF (including GPS), XMP, IPTC, comments and PNG text.<span dir="rtl" class="ar">ماذا تكشف الصور</span></p>
+    <div id="summary" class="summary"></div>
+    <div class="scroll"><div id="table"><div class="empty">No photos yet. Add photos or a folder above.</div></div></div>
+  </div>
+
+  <!-- 3. OPTIONS -->
+  <div class="card">
+    <h2>3 · Options</h2>
+    <p class="sub">The defaults remove everything and keep full quality where possible.<span dir="rtl" class="ar">الخيارات</span></p>
+    <div class="opts">
+      <fieldset>
+        <legend>What to remove</legend>
+        <label class="line"><input type="radio" name="keep" value="all" checked> Remove everything (recommended)</label>
+        <label class="line"><input type="radio" name="keep" value="date"> Remove everything except the date taken</label>
+        <p class="hint">Location, camera and serial number, software, author, copyright, comments, thumbnail, XMP and IPTC always go.</p>
+        <p class="hint">Rotation: photos are turned upright before the rotation flag is removed, so they never end up sideways.</p>
+        <p class="hint">The colour profile (ICC) is kept: it describes colours, not you, and removing it can change how colours look.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Size and quality</legend>
+        <div class="line"><label for="max-side">Long side at most</label>
+          <select id="max-side"><option value="0">original size</option><option value="2048">2048 px</option>
+            <option value="1600">1600 px</option><option value="1280">1280 px</option><option value="1024">1024 px</option></select></div>
+        <div class="line"><label for="quality">JPEG / WebP quality</label>
+          <input type="range" id="quality" min="50" max="100" step="1" value="90"> <b id="q-val">90</b></div>
+        <label class="line"><input type="checkbox" id="lossless" checked> Do not re-encode when it is not needed</label>
+        <p class="hint">An upright JPEG or WebP at its original size is copied without its metadata, with no quality loss; the quality setting is not used. Turning a photo upright or resizing it means decoding and re-encoding it at the quality above, which loses a little detail. PNG and TIFF are lossless either way.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Where to save</legend>
+        <label class="line"><input type="radio" name="where" value="next" checked> Next to each original, as <code>name.clean.jpg</code></label>
+        <label class="line"><input type="radio" name="where" value="folder"> In one folder:</label>
+        <div class="row" style="margin-left:24px">
+          <div class="grow"><input type="text" id="out-dir" dir="auto" placeholder="Folder path"></div>
+          <button class="btn window-only" id="pick-out">Choose…</button>
+        </div>
+        <p class="hint">An existing file is never overwritten: baresnap picks <code>name.clean-2.jpg</code> and so on instead.</p>
+      </fieldset>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="go" disabled>Save clean copies</button>
+      <span id="go-status" class="muted"></span>
+    </div>
+    <div class="bar" id="clean-bar"><i></i></div>
+  </div>
+
+  <!-- 4. RESULT -->
+  <div class="card" id="result-card" hidden>
+    <h2>4 · Result</h2>
+    <p class="sub">Each clean copy was read again and checked for anything left behind.<span dir="rtl" class="ar">النتيجة والتحقق</span></p>
+    <div id="result-summary" class="summary"></div>
+    <div class="scroll" id="results"></div>
+  </div>
+
+  <div class="card">
+    <h2>What baresnap does not do</h2>
+    <p class="sub">Honest limits.<span dir="rtl" class="ar">حدود البرنامج</span></p>
+    <ul class="limits">
+      <li>HEIC/HEIF, AVIF, GIF, camera RAW and video files are not handled.</li>
+      <li>It removes data stored <i>around</i> the picture. What is visible <i>in</i> the picture stays: faces, street signs, screens, house numbers, reflections.</li>
+      <li>Turning a photo upright or resizing it re-encodes JPEG and WebP at the chosen quality, which loses a little detail. Otherwise nothing is re-encoded.</li>
+      <li>Sharing apps and websites may add or keep their own data; baresnap only controls the file it writes.</li>
+    </ul>
+    <p class="note">Works offline. Your photos never leave this computer. <span id="ver"></span></p>
+  </div>
+</main>
+
+<script>
+const TOKEN = document.querySelector('meta[name="baresnap-token"]').content;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inWindow = () => !!(window.pywebview && window.pywebview.api && window.pywebview.api.call);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+async function call(name, ...args) {
+  let out;
+  if (inWindow()) out = await window.pywebview.api.call(name, args);
+  else {
+    const res = await fetch("/api", { method: "POST", headers: { "Content-Type": "application/json", "X-Baresnap-Token": TOKEN },
+                                      body: JSON.stringify({ name, args }) });
+    if (!res.ok) throw new Error(`the app answered ${res.status}`);
+    out = await res.json();
+  }
+  if (out.error) throw new Error(out.error);
+  return out.result;
+}
+async function bridge(name) {
+  const r = await window.pywebview.api[name]();
+  if (r.error) throw new Error(r.error);
+  return r.result;
+}
+function progress(bar, done, total) {
+  bar.style.display = total ? "block" : "none";
+  bar.firstElementChild.style.width = total ? `${Math.round(done / total * 100)}%` : "0";
+}
+
+// -- the list of photos ----------------------------------------------------
+let photos = [];          // inspect() results, in the order added
+let busy = false;
+
+function setBusy(b) {
+  busy = b;
+  ["pick-files", "pick-folder", "path-add", "go"].forEach(id => { if ($(id)) $(id).disabled = b; });
+  $("go").disabled = b || !photos.length;
+  $("clear").disabled = $("clear2").disabled = b || !photos.length;
+}
+function status(text) { $("pick-status").textContent = text; $("pick-status2").textContent = text; }
+
+async function addPaths(paths) {
+  paths = (paths || []).filter(Boolean);
+  if (!paths.length || busy) return;
+  setBusy(true); $("skipped").innerHTML = "";
+  const skipped = [];
+  try {
+    const e = await call("expand", paths);
+    skipped.push(...e.skipped);
+    const known = new Set(photos.map(p => p.path.toLowerCase()));
+    const todo = e.files.filter(p => !known.has(p.toLowerCase()));
+    for (let i = 0; i < todo.length; i++) {
+      status(`Reading ${i + 1} of ${todo.length}…`); progress($("read-bar"), i, todo.length);
+      try { photos.push(await call("inspect", todo[i])); }
+      catch (err) { skipped.push({ name: todo[i].split(/[\\/]/).pop(), reason: err.message }); }
+      if (i % 10 === 9) render();
+    }
+    status(todo.length ? `Added ${plural(todo.length, "photo")}.` : (e.files.length ? "Already in the list." : "No photos found there."));
+  } catch (err) { status(""); skipped.push({ name: "", reason: err.message }); }
+  progress($("read-bar"), 0, 0);
+  if (skipped.length) $("skipped").innerHTML = `<span class="warn">Skipped:</span> ` +
+    skipped.map(s => `${s.name ? `<bdi>${esc(s.name)}</bdi>: ` : ""}${esc(s.reason)}`).join(" · ");
+  render(); setBusy(false);
+}
+
+function metaRows(p) {
+  const rows = [];
+  if (p.camera) rows.push(["Camera", esc(p.camera)]);
+  rows.push(["Date taken", p.date ? esc(p.date) : `<span class="muted">none</span>`]);
+  if (p.software) rows.push(["Software", esc(p.software)]);
+  if (p.author.length) rows.push(["Author, comments", p.author.map(a => `<div dir="auto">${esc(a)}</div>`).join("")]);
+  rows.push(["Thumbnail", p.thumbnail ? `<b>embedded</b> <span class="muted">(a small copy of the original picture)</span>` : `<span class="muted">none</span>`]);
+  const other = [];
+  if (p.xmp) other.push("XMP" + (p.xmp_fields && p.xmp_fields.length ? ` (${p.xmp_fields.join(", ")})` : ""));
+  other.push(...p.extras);
+  if (other.length) rows.push(["Also", `<div class="chips">${other.map(o => `<span>${esc(o)}</span>`).join("")}</div>`]);
+  return `<dl class="meta">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+}
+function locCell(p) {
+  if (p.location) return `<span class="badge loc">Has location</span><div class="coords">${esc(p.location.text)}</div>` +
+    (p.location.altitude != null ? `<div class="muted" style="font-size:12px">altitude ${p.location.altitude} m</div>` : "") +
+    (p.location.source ? `<div class="muted" style="font-size:12px">from ${esc(p.location.source)}</div>` : "");
+  if (p.has_location) return `<span class="badge loc">Has GPS data</span><div class="muted" style="font-size:12px">no usable coordinates</div>`;
+  return `<span class="badge none">No location</span>`;
+}
+function render() {
+  if (!photos.length) {
+    $("table").innerHTML = `<div class="empty">No photos yet. Add photos or a folder above.</div>`;
+    $("summary").textContent = "";
+    setBusy(busy); return;
+  }
+  const withLoc = photos.filter(p => p.has_location).length;
+  const dirty = photos.filter(p => !p.clean).length;
+  $("summary").innerHTML = `${plural(photos.length, "photo")} · ` +
+    (withLoc ? `<b class="bad">${withLoc} with a location</b>` : `<span class="ok">none with a location</span>`) +
+    ` · ${dirty} with hidden data`;
+  $("table").innerHTML = `<table><tr><th>Photo</th><th>Size</th><th>Dimensions</th><th>Location</th><th>Other hidden data</th><th></th></tr>` +
+    photos.map((p, i) => `<tr>
+      <td><div class="file" dir="ltr">${esc(p.name)}</div><div class="folder" dir="ltr">${esc(p.folder)}</div></td>
+      <td class="num">${esc(p.size_text)}<div class="muted" style="font-size:12px">${esc(p.format)}${p.icc ? " · ICC" : ""}</div></td>
+      <td class="num">${p.width} × ${p.height}${p.orientation !== 1 ? `<div class="muted" style="font-size:12px">after turning upright</div>` : ""}</td>
+      <td>${locCell(p)}</td>
+      <td>${p.clean ? `<span class="badge okb">nothing found</span>` : metaRows(p)}</td>
+      <td><button class="btn small" data-remove="${i}" title="Remove from the list">×</button></td></tr>`).join("") + `</table>`;
+  setBusy(busy);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-remove]");
+  if (b && !busy) { photos.splice(+b.dataset.remove, 1); render(); }
+});
+const clearList = () => { if (!busy) { photos = []; $("skipped").innerHTML = ""; status(""); render(); } };
+$("clear").onclick = clearList; $("clear2").onclick = clearList;
+
+$("pick-files").onclick = async () => { try { addPaths(await bridge("pick_files")); } catch (e) { status(e.message); } };
+$("pick-folder").onclick = async () => { try { const f = await bridge("pick_folder"); if (f) addPaths([f]); } catch (e) { status(e.message); } };
+$("pick-out").onclick = async () => {
+  try { const f = await bridge("pick_folder"); if (f) { $("out-dir").value = f; document.querySelector('input[name=where][value=folder]').checked = true; } }
+  catch (e) { $("go-status").textContent = e.message; }
+};
+$("path-add").onclick = () => { addPaths($("path-in").value.split(/\r?\n/).map(s => s.trim())); };
+$("path-in").addEventListener("keydown", e => { if (e.key === "Enter") $("path-add").click(); });
+$("out-dir").addEventListener("input", () => { document.querySelector('input[name=where][value=folder]').checked = true; });
+
+// -- options and cleaning ----------------------------------------------------
+$("quality").oninput = () => { $("q-val").textContent = $("quality").value; };
+function options() {
+  const folder = document.querySelector('input[name=where]:checked').value === "folder";
+  return {
+    keep_date: document.querySelector('input[name=keep]:checked').value === "date",
+    max_side: +$("max-side").value,
+    quality: +$("quality").value,
+    lossless: $("lossless").checked,
+    out_dir: folder ? $("out-dir").value.trim() : null,
+  };
+}
+const HOW = { "lossless": "not re-encoded", "re-encoded": "re-encoded", "re-saved": "re-saved" };
+$("go").onclick = async () => {
+  const o = options();
+  if (o.out_dir === "") { $("go-status").innerHTML = `<span class="err">Choose or type the folder to save into.</span>`; return; }
+  setBusy(true);
+  const results = [];
+  const list = photos.slice();
+  $("result-card").hidden = false; $("results").innerHTML = ""; $("result-summary").textContent = "";
+  for (let i = 0; i < list.length; i++) {
+    $("go-status").textContent = `Cleaning ${i + 1} of ${list.length}…`; progress($("clean-bar"), i, list.length);
+    try { results.push(await call("clean_one", list[i].path, o)); }
+    catch (e) {
+      results.push({ name: list[i].name, error: e.message });
+      if (/output folder/.test(e.message)) break;
+    }
+    renderResults(results);
+  }
+  progress($("clean-bar"), 0, 0);
+  const good = results.filter(r => !r.error && r.verify.ok).length;
+  $("go-status").textContent = `Done: ${good} of ${list.length} saved and checked.`;
+  setBusy(false);
+  $("result-card").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+function renderResults(results) {
+  const good = results.filter(r => !r.error && r.verify.ok).length;
+  const before = results.reduce((s, r) => s + (r.before || 0), 0), after = results.reduce((s, r) => s + (r.after || 0), 0);
+  const mb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " KB";
+  $("result-summary").innerHTML = `${good} of ${plural(results.length, "photo")} cleaned and verified` +
+    (after ? ` · ${mb(before)} → ${mb(after)}` : "");
+  $("results").innerHTML = `<table><tr><th>Photo</th><th>Clean copy</th><th>Before</th><th>After</th><th>How</th><th>Check</th></tr>` +
+    results.map(r => r.error ? `<tr><td dir="auto">${esc(r.name)}</td><td colspan="5" class="bad">${esc(r.error)}</td></tr>` : `<tr>
+      <td><div class="file" dir="ltr">${esc(r.name)}</div></td>
+      <td><div class="file" dir="ltr">${esc(r.out_name)}</div><div class="folder" dir="ltr">${esc(r.out_path.slice(0, r.out_path.length - r.out_name.length))}</div></td>
+      <td class="num">${esc(r.before_text)}</td>
+      <td class="num">${esc(r.after_text)}<div class="muted" style="font-size:12px">${r.width} × ${r.height}</div></td>
+      <td><b>${esc(HOW[r.method] || r.method)}</b><div class="muted" style="font-size:12px">${esc(r.why)}</div></td>
+      <td>${r.verify.has_location ? `<span class="badge loc">location still there</span>` : `<span class="badge okb">No location ✓</span>`}
+        <div style="font-size:12px;margin-top:3px">${r.verify.ok
+          ? (r.kept_date ? `only the date taken kept (${esc(r.kept_date)})` : `no metadata left`)
+          : `<span class="bad">left: ${esc(r.verify.problems.join(", "))}</span>`}</div></td></tr>`).join("") + `</table>`;
+}
+
+// -- start ---------------------------------------------------------------------
+async function start() {
+  if (!inWindow()) document.body.classList.add("browser");
+  try { const v = await call("versions"); $("ver").textContent = `baresnap ${v.baresnap} · Pillow ${v.pillow}`; }
+  catch (e) { document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="err">Could not start: ${esc(e.message)}</div>`); }
+  render();
+}
+if (TOKEN && !TOKEN.startsWith("__")) start();
+else if (inWindow()) start();
+else window.addEventListener("pywebviewready", start);
+</script>
+</body>
+</html>
