@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,21 +17,23 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", sans-serif; }
-  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 18px 28px 0; max-width: 1180px; margin: 0 auto; }
-  .brand { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+  html[lang=ar] body { font-size: 15.5px; line-height: 1.6; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 28px 0; max-width: 1180px; margin: 0 auto; }
+  .brand { font-size: 24px; font-weight: 700; letter-spacing: -.01em; direction: ltr; }
   .brand span { color: var(--accent); }
-  header .tag-line { color: var(--muted); }
-  header .tag-line .ar { display: inline-block; margin-left: 10px; }
+  header .tag-line { color: var(--muted); flex: 1; min-width: 240px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .lang button { font: inherit; font-size: 13px; padding: 4px 11px; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
   main { max-width: 1180px; margin: 0 auto; padding: 14px 28px 48px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
   .card h2 { font-size: 16px; margin: 0 0 2px; }
   .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
-  .card .sub .ar { display: inline-block; margin-left: 10px; }
   label { font-size: 14px; }
   input[type=text], select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
                              border-radius: 9px; padding: 7px 10px; }
   input[type=text] { width: 100%; }
-  input:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input:focus, select:focus, .btn:focus-visible, .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   input[type=range] { accent-color: var(--accent); width: 160px; vertical-align: middle; }
   input[type=radio], input[type=checkbox] { accent-color: var(--accent); }
   .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -41,114 +43,128 @@
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
   .btn.small { padding: 3px 9px; font-size: 12px; }
   .btn:disabled { opacity: .5; cursor: default; }
+  .linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
   .muted { color: var(--muted); } .ok { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
   .err { color: var(--bad); margin-top: 8px; }
   .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
   .scroll { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-  th, td { text-align: left; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+  th, td { text-align: start; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 500; font-size: 12px; border-top: 0; white-space: nowrap; }
   td.num { white-space: nowrap; }
   td .file { font-weight: 600; word-break: break-word; }
   td .folder { color: var(--muted); font-size: 12px; word-break: break-all; }
+  .small-note { font-size: 12px; color: var(--muted); }
   .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
   .badge.loc { background: var(--loc); color: var(--loc-ink); }
   .badge.none { background: var(--chip); color: var(--muted); font-weight: 500; }
   .badge.okb { background: var(--okbg); color: var(--okink); }
+  .badge.jpg { background: var(--chip); color: var(--ink); font-weight: 500; margin-top: 4px; }
   .coords { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: 12.5px; margin-top: 3px; white-space: nowrap; }
   dl.meta { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; }
   dl.meta dt { color: var(--muted); font-size: 12px; padding-top: 1px; }
   dl.meta dd { margin: 0; word-break: break-word; }
-  .chips span { display: inline-block; font-size: 12px; background: var(--chip); border-radius: 6px; padding: 1px 7px; margin: 2px 4px 2px 0; }
+  .chips span { display: inline-block; font-size: 12px; background: var(--chip); border-radius: 6px; padding: 1px 7px; margin-block: 2px; margin-inline-end: 4px; }
   .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 28px; }
-  .opts fieldset { border: 0; padding: 0; margin: 0; }
+  .opts fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .opts legend { font-weight: 600; font-size: 14px; padding: 0; margin-bottom: 6px; }
   .opts .line { display: flex; gap: 8px; align-items: baseline; margin: 4px 0; }
-  .opts .hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0 24px; }
+  .opts .hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; margin-inline-start: 24px; }
+  .indent { margin-inline-start: 24px; }
   .bar { height: 6px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 8px; display: none; }
   .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
   .summary { margin: 0 0 10px; font-size: 14px; }
   .empty { color: var(--muted); padding: 22px; text-align: center; border: 2px dashed var(--line); border-radius: 12px; }
-  ul.limits { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; }
+  ul.limits { margin: 6px 0 0; padding-inline-start: 20px; font-size: 13.5px; }
   ul.limits li { margin: 3px 0; }
+  .foot { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .foot .note { margin: 0; }
+  #upd-out { font-size: 13px; }
+  code, bdi.ltr { unicode-bidi: isolate; }
   .browser-only { display: none; } body.browser .browser-only { display: block; } body.browser .window-only { display: none; }
+  .heic-on { display: none; } body.heic .heic-on { display: revert; } body.heic .heic-off { display: none; }
   @media (max-width: 760px) { header, main { padding-left: 14px; padding-right: 14px; } }
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><span>bare</span>snap</div>
-  <div class="tag-line">Remove location and other hidden data from photos before you share them.<span dir="rtl" class="ar">أزل الموقع والبيانات المخفية من صورك قبل مشاركتها</span></div>
+  <div class="tag-line" data-i18n="tagline">Remove location and other hidden data from photos before you share them.</div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+  </div>
 </header>
 
 <main>
   <!-- 1. PICK -->
   <div class="card">
-    <h2>1 · Photos</h2>
-    <p class="sub">JPEG, PNG, WebP and TIFF. The originals are only read, never changed.<span dir="rtl" class="ar">اختر الصور</span></p>
+    <h2 data-i18n="photos_h">1 · Photos</h2>
+    <p class="sub"><span class="heic-on" data-i18n="photos_sub">JPEG, PNG, WebP, TIFF and HEIC. The originals are only read, never changed.</span><span class="heic-off" data-i18n="photos_sub_noheic">JPEG, PNG, WebP and TIFF. The originals are only read, never changed.</span></p>
     <div class="row window-only">
-      <button class="btn primary" id="pick-files">Add photos…</button>
-      <button class="btn" id="pick-folder">Add a folder…</button>
-      <button class="btn" id="clear" disabled>Clear the list</button>
+      <button class="btn primary" id="pick-files" data-i18n="add_photos">Add photos…</button>
+      <button class="btn" id="pick-folder" data-i18n="add_folder">Add a folder…</button>
+      <button class="btn" id="clear" disabled data-i18n="clear">Clear the list</button>
       <span id="pick-status" class="muted"></span>
     </div>
     <div class="browser-only">
       <div class="row">
-        <div class="grow"><input type="text" id="path-in" dir="auto" placeholder="Full path of a photo or a folder, e.g. C:\Users\you\Pictures\trip"></div>
-        <button class="btn primary" id="path-add">Add</button>
-        <button class="btn" id="clear2" disabled>Clear the list</button>
+        <div class="grow"><input type="text" id="path-in" dir="auto" data-i18n-ph="path_ph" placeholder="Full path of a photo or a folder"></div>
+        <button class="btn primary" id="path-add" data-i18n="add">Add</button>
+        <button class="btn" id="clear2" disabled data-i18n="clear">Clear the list</button>
       </div>
-      <p class="note">You are using baresnap in the browser, which has no file dialogs: type or paste the full path of a photo or a folder (one per line is fine too). <span id="pick-status2"></span></p>
+      <p class="note"><span data-i18n="browser_note">You are using baresnap in the browser, which has no file dialogs: type or paste the full path of a photo or a folder (one per line is fine too).</span> <span id="pick-status2"></span></p>
     </div>
     <div class="bar" id="read-bar"><i></i></div>
     <div id="skipped" class="note"></div>
-    <p class="note"><b>Not supported:</b> HEIC/HEIF (iPhone), AVIF, GIF, camera RAW and video. On an iPhone, share the photo as JPEG ("Most Compatible") first.</p>
+    <p class="note"><span class="heic-on" data-i18n-html="heic_note"></span><span class="heic-off" data-i18n-html="heic_note_off"></span></p>
   </div>
 
   <!-- 2. WHAT IS INSIDE -->
   <div class="card">
-    <h2>2 · What the photos reveal</h2>
-    <p class="sub">Read from EXIF (including GPS), XMP, IPTC, comments and PNG text.<span dir="rtl" class="ar">ماذا تكشف الصور</span></p>
+    <h2 data-i18n="reveal_h">2 · What the photos reveal</h2>
+    <p class="sub" data-i18n="reveal_sub">Read from EXIF (including GPS), XMP, IPTC, comments and PNG text.</p>
     <div id="summary" class="summary"></div>
-    <div class="scroll"><div id="table"><div class="empty">No photos yet. Add photos or a folder above.</div></div></div>
+    <div class="scroll"><div id="table"></div></div>
   </div>
 
   <!-- 3. OPTIONS -->
   <div class="card">
-    <h2>3 · Options</h2>
-    <p class="sub">The defaults remove everything and keep full quality where possible.<span dir="rtl" class="ar">الخيارات</span></p>
+    <h2 data-i18n="opts_h">3 · Options</h2>
+    <p class="sub" data-i18n="opts_sub">The defaults remove everything and keep full quality where possible.</p>
     <div class="opts">
       <fieldset>
-        <legend>What to remove</legend>
-        <label class="line"><input type="radio" name="keep" value="all" checked> Remove everything (recommended)</label>
-        <label class="line"><input type="radio" name="keep" value="date"> Remove everything except the date taken</label>
-        <p class="hint">Location, camera and serial number, software, author, copyright, comments, thumbnail, XMP and IPTC always go.</p>
-        <p class="hint">Rotation: photos are turned upright before the rotation flag is removed, so they never end up sideways.</p>
-        <p class="hint">The colour profile (ICC) is kept: it describes colours, not you, and removing it can change how colours look.</p>
+        <legend data-i18n="remove_legend">What to remove</legend>
+        <label class="line"><input type="radio" name="keep" value="all" checked> <span data-i18n="keep_all">Remove everything (recommended)</span></label>
+        <label class="line"><input type="radio" name="keep" value="date"> <span data-i18n="keep_date">Remove everything except the date taken</span></label>
+        <p class="hint" data-i18n="hint_always"></p>
+        <p class="hint" data-i18n="hint_rotation"></p>
+        <p class="hint" data-i18n="hint_icc"></p>
       </fieldset>
       <fieldset>
-        <legend>Size and quality</legend>
-        <div class="line"><label for="max-side">Long side at most</label>
-          <select id="max-side"><option value="0">original size</option><option value="2048">2048 px</option>
+        <legend data-i18n="size_legend">Size and quality</legend>
+        <div class="line"><label for="max-side" data-i18n="long_side">Long side at most</label>
+          <select id="max-side"><option value="0" data-i18n="original_size">original size</option><option value="2048">2048 px</option>
             <option value="1600">1600 px</option><option value="1280">1280 px</option><option value="1024">1024 px</option></select></div>
-        <div class="line"><label for="quality">JPEG / WebP quality</label>
+        <div class="line"><label for="quality" data-i18n="quality_label">JPEG / WebP quality</label>
           <input type="range" id="quality" min="50" max="100" step="1" value="90"> <b id="q-val">90</b></div>
-        <label class="line"><input type="checkbox" id="lossless" checked> Do not re-encode when it is not needed</label>
-        <p class="hint">An upright JPEG or WebP at its original size is copied without its metadata, with no quality loss; the quality setting is not used. Turning a photo upright or resizing it means decoding and re-encoding it at the quality above, which loses a little detail. PNG and TIFF are lossless either way.</p>
+        <label class="line"><input type="checkbox" id="lossless" checked> <span data-i18n="lossless">Do not re-encode when it is not needed</span></label>
+        <p class="hint" data-i18n="hint_lossless"></p>
+        <p class="hint heic-on" data-i18n="hint_heic"></p>
       </fieldset>
       <fieldset>
-        <legend>Where to save</legend>
-        <label class="line"><input type="radio" name="where" value="next" checked> Next to each original, as <code>name.clean.jpg</code></label>
-        <label class="line"><input type="radio" name="where" value="folder"> In one folder:</label>
-        <div class="row" style="margin-left:24px">
-          <div class="grow"><input type="text" id="out-dir" dir="auto" placeholder="Folder path"></div>
-          <button class="btn window-only" id="pick-out">Choose…</button>
+        <legend data-i18n="where_legend">Where to save</legend>
+        <label class="line"><input type="radio" name="where" value="next" checked> <span data-i18n-html="where_next"></span></label>
+        <label class="line"><input type="radio" name="where" value="folder"> <span data-i18n="where_folder">In one folder:</span></label>
+        <div class="row indent">
+          <div class="grow"><input type="text" id="out-dir" dir="auto" data-i18n-ph="folder_ph" placeholder="Folder path"></div>
+          <button class="btn window-only" id="pick-out" data-i18n="choose">Choose…</button>
         </div>
-        <p class="hint">An existing file is never overwritten: baresnap picks <code>name.clean-2.jpg</code> and so on instead.</p>
+        <p class="hint" data-i18n-html="hint_never"></p>
       </fieldset>
     </div>
     <div class="row" style="margin-top:16px">
-      <button class="btn primary" id="go" disabled>Save clean copies</button>
+      <button class="btn primary" id="go" disabled data-i18n="go">Save clean copies</button>
       <span id="go-status" class="muted"></span>
     </div>
     <div class="bar" id="clean-bar"><i></i></div>
@@ -156,47 +172,262 @@
 
   <!-- 4. RESULT -->
   <div class="card" id="result-card" hidden>
-    <h2>4 · Result</h2>
-    <p class="sub">Each clean copy was read again and checked for anything left behind.<span dir="rtl" class="ar">النتيجة والتحقق</span></p>
+    <h2 data-i18n="result_h">4 · Result</h2>
+    <p class="sub" data-i18n="result_sub">Each clean copy was read again and checked for anything left behind.</p>
     <div id="result-summary" class="summary"></div>
     <div class="scroll" id="results"></div>
   </div>
 
   <div class="card">
-    <h2>What baresnap does not do</h2>
-    <p class="sub">Honest limits.<span dir="rtl" class="ar">حدود البرنامج</span></p>
+    <h2 data-i18n="limits_h">What baresnap does not do</h2>
+    <p class="sub" data-i18n="limits_sub">Honest limits.</p>
     <ul class="limits">
-      <li>HEIC/HEIF, AVIF, GIF, camera RAW and video files are not handled.</li>
-      <li>It removes data stored <i>around</i> the picture. What is visible <i>in</i> the picture stays: faces, street signs, screens, house numbers, reflections.</li>
-      <li>Turning a photo upright or resizing it re-encodes JPEG and WebP at the chosen quality, which loses a little detail. Otherwise nothing is re-encoded.</li>
-      <li>Sharing apps and websites may add or keep their own data; baresnap only controls the file it writes.</li>
+      <li><span class="heic-on" data-i18n="lim1"></span><span class="heic-off" data-i18n="lim1_noheic"></span></li>
+      <li data-i18n-html="lim2"></li>
+      <li data-i18n="lim3"></li>
+      <li data-i18n="lim4"></li>
     </ul>
-    <p class="note">Works offline. Your photos never leave this computer. <span id="ver"></span></p>
+    <div class="foot">
+      <p class="note"><span data-i18n="offline">Works offline. Your photos never leave this computer.</span> <bdi id="ver" dir="ltr"></bdi></p>
+      <button class="btn small" id="upd" data-i18n="check_updates">Check for updates</button>
+      <span id="upd-out" aria-live="polite"></span>
+    </div>
   </div>
 </main>
 
 <script>
+// -- translations ---------------------------------------------------------------
+const I18N = {
+  en: {
+    tagline: "Remove location and other hidden data from photos before you share them.",
+    photos_h: "1 · Photos",
+    photos_sub: "JPEG, PNG, WebP, TIFF and HEIC. The originals are only read, never changed.",
+    photos_sub_noheic: "JPEG, PNG, WebP and TIFF. The originals are only read, never changed.",
+    add_photos: "Add photos…", add_folder: "Add a folder…", clear: "Clear the list", add: "Add",
+    path_ph: "Full path of a photo or a folder, e.g. C:\\Users\\you\\Pictures\\trip",
+    browser_note: "You are using baresnap in the browser, which has no file dialogs: type or paste the full path of a photo or a folder (one per line is fine too).",
+    heic_note: "<b>HEIC photos (iPhone) are saved as JPEG:</b> baresnap reads HEIC but never writes it. <b>Not supported:</b> AVIF, GIF, camera RAW and video.",
+    heic_note_off: "<b>Not supported:</b> HEIC/HEIF (iPhone), AVIF, GIF, camera RAW and video. On an iPhone, share the photo as JPEG (\"Most Compatible\") first.",
+    reveal_h: "2 · What the photos reveal",
+    reveal_sub: "Read from EXIF (including GPS), XMP, IPTC, comments and PNG text.",
+    empty: "No photos yet. Add photos or a folder above.",
+    opts_h: "3 · Options", opts_sub: "The defaults remove everything and keep full quality where possible.",
+    remove_legend: "What to remove", keep_all: "Remove everything (recommended)", keep_date: "Remove everything except the date taken",
+    hint_always: "Location, camera and serial number, software, author, copyright, comments, thumbnail, XMP and IPTC always go.",
+    hint_rotation: "Rotation: photos are turned upright before the rotation flag is removed, so they never end up sideways.",
+    hint_icc: "The colour profile (ICC) is kept: it describes colours, not you, and removing it can change how colours look.",
+    size_legend: "Size and quality", long_side: "Long side at most", original_size: "original size",
+    quality_label: "JPEG / WebP quality", lossless: "Do not re-encode when it is not needed",
+    hint_lossless: "An upright JPEG or WebP at its original size is copied without its metadata, with no quality loss; the quality setting is not used. Turning a photo upright or resizing it means decoding and re-encoding it at the quality above, which loses a little detail. PNG and TIFF are lossless either way.",
+    hint_heic: "A HEIC photo is always saved as a new JPEG at the quality above.",
+    where_legend: "Where to save", where_next: "Next to each original, as <code>name.clean.jpg</code>",
+    where_folder: "In one folder:", folder_ph: "Folder path", choose: "Choose…",
+    hint_never: "An existing file is never overwritten: baresnap picks <code>name.clean-2.jpg</code> and so on instead.",
+    go: "Save clean copies",
+    result_h: "4 · Result", result_sub: "Each clean copy was read again and checked for anything left behind.",
+    limits_h: "What baresnap does not do", limits_sub: "Honest limits.",
+    lim1: "AVIF, GIF, camera RAW and video files are not handled. HEIC is read and saved as JPEG, never as HEIC.",
+    lim1_noheic: "HEIC/HEIF, AVIF, GIF, camera RAW and video files are not handled.",
+    lim2: "It removes data stored <i>around</i> the picture. What is visible <i>in</i> the picture stays: faces, street signs, screens, house numbers, reflections.",
+    lim3: "Turning a photo upright or resizing it re-encodes JPEG and WebP at the chosen quality, which loses a little detail. Otherwise nothing is re-encoded.",
+    lim4: "Sharing apps and websites may add or keep their own data; baresnap only controls the file it writes.",
+    offline: "Works offline. Your photos never leave this computer.",
+    check_updates: "Check for updates", upd_checking: "Checking…",
+    upd_current: "You have the latest version ({v}).", upd_newer: "Version {v} is available.", upd_open: "Open the download page",
+    upd_offline: "Could not check: no internet connection.", upd_rate_limited: "Could not check: GitHub is busy, try again later.",
+    upd_bad_response: "Could not check right now.", upd_no_release: "No release has been published yet.",
+    th_photo: "Photo", th_size: "Size", th_dims: "Dimensions", th_loc: "Location", th_other: "Other hidden data",
+    th_copy: "Clean copy", th_before: "Before", th_after: "After", th_how: "How", th_check: "Check",
+    remove_title: "Remove from the list",
+    reading: "Reading {i} of {n}…", added: "Added {photos}.", already: "Already in the list.", none_found: "No photos found there.",
+    skipped: "Skipped:", with_loc: "{n} with a location", none_loc: "none with a location", hidden: "{n} with hidden data",
+    camera: "Camera", date: "Date taken", none: "none", software: "Software", author: "Author, comments",
+    thumbnail: "Thumbnail", embedded: "embedded", thumb_note: "(a small copy of the original picture)", also: "Also",
+    has_location: "Has location", has_gps: "Has GPS data", no_coords: "no usable coordinates", no_location: "No location",
+    altitude: "altitude {m} m", from: "from {s}", nothing_found: "nothing found", after_upright: "after turning upright",
+    saved_as_jpeg: "will be saved as JPEG",
+    choose_folder: "Choose or type the folder to save into.", cleaning: "Cleaning {i} of {n}…",
+    done: "Done: {good} of {n} saved and checked.", result_summary: "{good} of {photos} cleaned and verified",
+    how_lossless: "not re-encoded", "how_re-encoded": "re-encoded", "how_re-saved": "re-saved", how_converted: "converted to JPEG",
+    loc_still: "location still there", no_loc_ok: "No location ✓", only_date: "only the date taken kept ({d})",
+    no_meta: "no metadata left", left: "left: {list}", start_err: "Could not start: {e}", http: "the app answered {s}",
+    photos: { one: "{n} photo", other: "{n} photos" },
+  },
+  ar: {
+    tagline: "أزل الموقع والبيانات المخفية الأخرى من صورك قبل مشاركتها.",
+    photos_h: "1 · الصور",
+    photos_sub: "JPEG وPNG وWebP وTIFF وHEIC. تُقرأ الصور الأصلية فقط ولا تُعدَّل أبداً.",
+    photos_sub_noheic: "JPEG وPNG وWebP وTIFF. تُقرأ الصور الأصلية فقط ولا تُعدَّل أبداً.",
+    add_photos: "إضافة صور…", add_folder: "إضافة مجلد…", clear: "مسح القائمة", add: "إضافة",
+    path_ph: "المسار الكامل لصورة أو مجلد",
+    browser_note: "أنت تستخدم baresnap في المتصفح، ولا توجد فيه نوافذ لاختيار الملفات: اكتب أو الصق المسار الكامل لصورة أو مجلد (يمكنك وضع مسار في كل سطر).",
+    heic_note: "<b>صور HEIC (من iPhone) تُحفظ بصيغة JPEG:</b> يقرأ baresnap صيغة HEIC ولا يكتبها أبداً. <b>غير مدعوم:</b> AVIF وGIF وملفات RAW والفيديو.",
+    heic_note_off: "<b>غير مدعوم:</b> HEIC/HEIF (من iPhone) وAVIF وGIF وملفات RAW والفيديو. على iPhone، شارك الصورة بصيغة JPEG («الأكثر توافقاً») أولاً.",
+    reveal_h: "2 · ماذا تكشف الصور",
+    reveal_sub: "من بيانات EXIF (ومنها GPS) وXMP وIPTC والتعليقات ونصوص PNG.",
+    empty: "لا توجد صور بعد. أضف صوراً أو مجلداً من الأعلى.",
+    opts_h: "3 · الخيارات", opts_sub: "الإعدادات الافتراضية تزيل كل شيء وتحافظ على الجودة الكاملة متى أمكن.",
+    remove_legend: "ما الذي يُزال", keep_all: "إزالة كل شيء (موصى به)", keep_date: "إزالة كل شيء ما عدا تاريخ الالتقاط",
+    hint_always: "يُزال دائماً: الموقع، والكاميرا ورقمها التسلسلي، والبرنامج، والمؤلف، وحقوق النشر، والتعليقات، والصورة المصغّرة، وXMP وIPTC.",
+    hint_rotation: "الاتجاه: تُعدَّل الصورة لتصبح معتدلة قبل حذف علامة الدوران، فلا تظهر مائلة أبداً.",
+    hint_icc: "يُحتفظ بملف تعريف الألوان (ICC): فهو يصف الألوان لا يصفك، وحذفه قد يغيّر مظهرها.",
+    size_legend: "الحجم والجودة", long_side: "الضلع الأطول بحد أقصى", original_size: "الحجم الأصلي",
+    quality_label: "جودة JPEG وWebP", lossless: "لا تُعِد الترميز إن لم يكن ضرورياً",
+    hint_lossless: "صورة JPEG أو WebP معتدلة وبحجمها الأصلي تُنسخ دون بياناتها الوصفية ودون أي فقد في الجودة، ولا يُستخدم إعداد الجودة. أما تعديل اتجاه الصورة أو تصغيرها فيتطلب فك ترميزها وإعادة ترميزها بالجودة أعلاه، مما يُفقدها قليلاً من التفاصيل. صيغتا PNG وTIFF بلا فقد في الحالتين.",
+    hint_heic: "صورة HEIC تُحفظ دائماً كصورة JPEG جديدة بالجودة أعلاه.",
+    where_legend: "مكان الحفظ", where_next: "بجانب كل صورة أصلية باسم <code dir=\"ltr\">name.clean.jpg</code>",
+    where_folder: "في مجلد واحد:", folder_ph: "مسار المجلد", choose: "اختيار…",
+    hint_never: "لا يُكتب فوق أي ملف موجود: يختار baresnap الاسم <code dir=\"ltr\">name.clean-2.jpg</code> وهكذا.",
+    go: "حفظ نسخ نظيفة",
+    result_h: "4 · النتيجة", result_sub: "أُعيدت قراءة كل نسخة نظيفة وفُحصت بحثاً عن أي بيانات متبقية.",
+    limits_h: "ما لا يفعله baresnap", limits_sub: "حدود البرنامج بصراحة.",
+    lim1: "لا يتعامل مع ملفات AVIF وGIF وRAW والفيديو. يقرأ صيغة HEIC ويحفظها بصيغة JPEG، لا بصيغة HEIC أبداً.",
+    lim1_noheic: "لا يتعامل مع ملفات HEIC/HEIF وAVIF وGIF وRAW والفيديو.",
+    lim2: "يزيل البيانات المخزّنة <i>حول</i> الصورة. أما ما يظهر <i>في</i> الصورة فيبقى: الوجوه ولافتات الشوارع والشاشات وأرقام المنازل والانعكاسات.",
+    lim3: "تعديل اتجاه الصورة أو تصغيرها يعيد ترميز JPEG وWebP بالجودة المختارة، مما يُفقدها قليلاً من التفاصيل. وفي غير ذلك لا يُعاد ترميز شيء.",
+    lim4: "قد تضيف تطبيقات المشاركة والمواقع بياناتها الخاصة أو تحتفظ بالأصل؛ يتحكم baresnap فقط في الملف الذي يكتبه.",
+    offline: "يعمل دون اتصال بالإنترنت. صورك لا تغادر هذا الحاسوب.",
+    check_updates: "التحقق من وجود تحديث", upd_checking: "جارٍ التحقق…",
+    upd_current: "لديك أحدث إصدار ({v}).", upd_newer: "الإصدار {v} متاح.", upd_open: "فتح صفحة التنزيل",
+    upd_offline: "تعذّر التحقق: لا يوجد اتصال بالإنترنت.", upd_rate_limited: "تعذّر التحقق: خادم GitHub مشغول، حاول لاحقاً.",
+    upd_bad_response: "تعذّر التحقق الآن.", upd_no_release: "لم يُنشر أي إصدار بعد.",
+    th_photo: "الصورة", th_size: "الحجم", th_dims: "الأبعاد", th_loc: "الموقع", th_other: "بيانات مخفية أخرى",
+    th_copy: "النسخة النظيفة", th_before: "قبل", th_after: "بعد", th_how: "الطريقة", th_check: "الفحص",
+    remove_title: "إزالة من القائمة",
+    reading: "جارٍ قراءة {i} من {n}…", added: "أُضيفت {photos}.", already: "موجودة في القائمة بالفعل.", none_found: "لم يُعثر على صور هناك.",
+    skipped: "تم تخطّي:", with_loc: "فيها موقع: {n}", none_loc: "لا موقع في أيٍّ منها", hidden: "فيها بيانات مخفية: {n}",
+    camera: "الكاميرا", date: "تاريخ الالتقاط", none: "لا يوجد", software: "البرنامج", author: "المؤلف والتعليقات",
+    thumbnail: "صورة مصغّرة", embedded: "مضمّنة", thumb_note: "(نسخة صغيرة من الصورة الأصلية)", also: "أيضاً",
+    has_location: "فيها موقع", has_gps: "فيها بيانات GPS", no_coords: "دون إحداثيات صالحة", no_location: "لا موقع",
+    altitude: "الارتفاع {m} م", from: "من {s}", nothing_found: "لم يُعثر على شيء", after_upright: "بعد تعديل الاتجاه",
+    saved_as_jpeg: "ستُحفظ بصيغة JPEG",
+    choose_folder: "اختر المجلد الذي تريد الحفظ فيه أو اكتب مساره.", cleaning: "جارٍ تنظيف {i} من {n}…",
+    done: "تم: حُفظت {good} من {n} وفُحصت.", result_summary: "نُظّفت {good} من {n} وتم التحقق منها",
+    how_lossless: "دون إعادة ترميز", "how_re-encoded": "أُعيد ترميزها", "how_re-saved": "أُعيد حفظها", how_converted: "حُوّلت إلى JPEG",
+    loc_still: "الموقع ما زال موجوداً", no_loc_ok: "لا موقع ✓", only_date: "احتُفظ بتاريخ الالتقاط فقط ({d})",
+    no_meta: "لم تبقَ بيانات وصفية", left: "متبقٍّ: {list}", start_err: "تعذّر التشغيل: {e}", http: "أجاب التطبيق بالرمز {s}",
+    photos: { zero: "لا صور", one: "صورة واحدة", two: "صورتان", few: "{n} صور", many: "{n} صورة", other: "{n} صورة" },
+  },
+};
+
+// Messages from Python, by code (English comes from Python itself).
+const ERR_AR = {
+  heic: "صور HEIC/HEIF غير مدعومة في هذه النسخة من baresnap. على iPhone، شارك الصورة بصيغة JPEG (أو اختر الإعدادات > الكاميرا > التنسيقات > الأكثر توافقاً) ثم نظّف تلك النسخة.",
+  heic_decode: "تعذّر فك ترميز صورة HEIC هذه",
+  avif: "صيغة AVIF غير مدعومة بعد", gif: "صيغة GIF غير مدعومة",
+  raw: "ملفات RAW من الكاميرا غير مدعومة: صدّر صورة JPEG من تطبيق الصور أولاً",
+  video: "الفيديو غير مدعوم: يتعامل baresnap مع الصور الثابتة فقط",
+  no_file: "لم يُحدَّد ملف", not_found: "الملف غير موجود: {name}", too_large_file: "حجم الملف أكبر من {mb} ميغابايت",
+  too_many_pixels: "الصورة كبيرة جداً (أكثر من 250 ميغابكسل)",
+  not_photo: "هذه ليست صورة يستطيع baresnap قراءتها ({formats})", format: "ملفات {fmt} غير مدعومة (المدعوم فقط: {formats})",
+  animated: "الصور المتحركة غير مدعومة", multipage: "ملفات TIFF متعددة الصفحات غير مدعومة",
+  not_jpeg: "ليس ملف JPEG", jpeg_marker: "ملف JPEG تالف (علامة غير صحيحة)", jpeg_length: "ملف JPEG تالف (طول مقطع غير صحيح)",
+  jpeg_cut: "ملف JPEG مقطوع (لا توجد علامة النهاية)", not_webp: "ليس ملف WebP", webp_damaged: "ملف WebP تالف",
+  paths_type: "يُتوقَّع قائمة من المسارات", folder_unreadable: "تعذّر فتح المجلد: {err}",
+  too_many_files: "الحد الأقصى {n} صورة في المرة الواحدة", wrong_type: "ليس ملف {formats}", missing: "غير موجود",
+  numbers: "يجب أن تكون الجودة والحجم أرقاماً", quality_range: "يجب أن تكون الجودة بين 30 و100",
+  side_range: "يجب أن يكون الضلع الأطول بين 64 و20000 بكسل", no_out_dir: "مجلد الحفظ غير موجود",
+  too_many_copies: "توجد نسخ نظيفة كثيرة جداً من هذا الملف", bad_url: "لا يمكن فتح سوى صفحة إصدارات baresnap على GitHub",
+  io: "تعذّرت قراءة الملف أو كتابته: {err}",
+};
+// Items that Python lists with a key "k" (hidden data, author fields, reasons, problems).
+const ITEM_AR = {
+  maker_notes: "ملاحظات الشركة المصنّعة (بيانات خاصة بالكاميرا، قد تتضمن أرقاماً تسلسلية)",
+  camera_settings: "إعدادات الكاميرا ({n} من وسوم EXIF: التعريض والعدسة والفلاش…)",
+  damaged: "بنية الملف تالفة، لذا تعذّر فحص كل أجزائه",
+  photoshop: "كتلة بيانات Photoshop", mpf: "بيانات صور متعددة (صور إضافية مثل المعاينات أو خرائط العمق)",
+  app_blocks: "كتل بيانات تطبيقات أخرى: {n}", trailer: "{size} من البيانات الإضافية بعد الصورة",
+  chunks: "أجزاء بيانات أخرى: {n}", iptc: "كتلة IPTC (تعليقات وأسماء وأماكن وحقوق نشر)", rotation: "علامة الدوران: {o}",
+  depth: "خريطة عمق (من وضع البورتريه)", aux: "صور مساعدة: {n} (مثل خريطة HDR)", heif_meta: "كتل بيانات وصفية أخرى: {n}",
+};
+const WHY_AR = {
+  lossless: "أُزيلت البيانات الوصفية دون إعادة ترميز الصورة", damaged: "بنية الملف تالفة", upright: "عُدِّل اتجاهها",
+  resized: "صُغِّرت إلى {w}×{h}", heic_jpeg: "حُفظت صورة HEIC بصيغة JPEG بجودة {q}",
+  lossless_fmt: "{fmt} صيغة بلا فقد: لم تتغير البكسلات", saved_lossless: "حُفظت بصيغة {fmt} بلا فقد",
+  chosen: "اخترتَ إعادة الترميز", quality: "أُعيد ترميزها بجودة {q}",
+};
+const PROBLEM_AR = {
+  gps: "موقع GPS", exif_tags: "وسوم EXIF: {n}", thumbnail: "صورة مصغّرة مضمّنة", xmp: "XMP", comment: "تعليق",
+  png_text: "نص PNG", iptc: "IPTC", photoshop: "بيانات Photoshop", exif: "EXIF", mpf: "بيانات صور متعددة",
+  app: "بيانات تطبيقات", trailer: "بيانات بعد الصورة",
+};
+const AUTHOR_AR = {
+  artist: "الفنان", author: "المؤلف", owner: "المالك", copyright: "حقوق النشر", description: "الوصف", title: "العنوان",
+  comment: "تعليق", keywords: "كلمات مفتاحية", subject: "الموضوع", image_id: "معرّف الصورة",
+  serial: "الرقم التسلسلي للكاميرا", file_comment: "تعليق الملف", png_text: "نص PNG «{key}»",
+};
+const XMP_AR = { creator: "المنشئ", rights: "الحقوق", software: "البرنامج", dates: "التواريخ", "edit history": "سجل التعديل",
+                 location: "الموقع", people: "الأشخاص", description: "الوصف" };
+const ORIENT = { en: { 2: "mirrored", 3: "upside down", 4: "mirrored upside down", 5: "mirrored and turned", 6: "turned 90° clockwise", 7: "mirrored and turned", 8: "turned 90° anticlockwise" },
+                 ar: { 2: "معكوسة", 3: "مقلوبة", 4: "معكوسة ومقلوبة", 5: "معكوسة ومُدارة", 6: "مُدارة 90° مع عقارب الساعة", 7: "معكوسة ومُدارة", 8: "مُدارة 90° عكس عقارب الساعة" } };
+
+let LANG = "en";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ltr = s => `<bdi dir="ltr">${esc(s)}</bdi>`;
+const fill = (tpl, p = {}) => String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
+const t = (key, p) => fill(I18N[LANG][key] ?? I18N.en[key] ?? key, p);
+// Same, but parameters are escaped and kept left-to-right (file names, numbers, paths).
+const th = (key, p = {}) => fill(esc(I18N[LANG][key] ?? I18N.en[key] ?? key), Object.fromEntries(Object.entries(p).map(([k, v]) => [k, ltr(v)])));
+function nPhotos(n) {
+  const forms = I18N[LANG].photos;
+  const cat = new Intl.PluralRules(LANG === "ar" ? "ar" : "en").select(n);
+  return fill(forms[cat] ?? forms.other, { n: String(n) });
+}
+// A message from Python: translated by code when we have it, else Python's English.
+function msg(code, params, english) {
+  if (LANG === "ar" && code && ERR_AR[code]) return fill(ERR_AR[code], params || {});
+  return english || code || "";
+}
+function itemText(it, table) {
+  if (LANG !== "ar" || !table[it.k]) return it.text;
+  const p = { ...it };
+  if (it.k === "rotation") p.o = ORIENT.ar[it.o] || it.o;
+  return fill(table[it.k], p);
+}
+
+function applyLang(lang) {
+  LANG = lang === "ar" ? "ar" : "en";
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = I18N[LANG][el.dataset.i18nHtml] ?? I18N.en[el.dataset.i18nHtml]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  try { localStorage.setItem("baresnap.lang", LANG); } catch (e) { /* storage blocked: fine */ }
+  render(); if (lastResults) renderResults(lastResults); if (lastUpdate) showUpdate(lastUpdate);
+  if (lastSkipped) showSkipped(lastSkipped);
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+function initialLang() {
+  try { const s = localStorage.getItem("baresnap.lang"); if (s === "ar" || s === "en") return s; } catch (e) { /* ignore */ }
+  return (navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en";
+}
+
+// -- bridge ---------------------------------------------------------------------
 const TOKEN = document.querySelector('meta[name="baresnap-token"]').content;
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inWindow = () => !!(window.pywebview && window.pywebview.api && window.pywebview.api.call);
-const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
+class AppError extends Error {
+  constructor(out) { super(out.error); this.code = out.code; this.params = out.params || {}; }
+  get text() { return msg(this.code, this.params, this.message); }
+}
 async function call(name, ...args) {
   let out;
   if (inWindow()) out = await window.pywebview.api.call(name, args);
   else {
     const res = await fetch("/api", { method: "POST", headers: { "Content-Type": "application/json", "X-Baresnap-Token": TOKEN },
                                       body: JSON.stringify({ name, args }) });
-    if (!res.ok) throw new Error(`the app answered ${res.status}`);
+    if (!res.ok) throw new AppError({ error: t("http", { s: res.status }) });
     out = await res.json();
   }
-  if (out.error) throw new Error(out.error);
+  if (out.error) throw new AppError(out);
   return out.result;
 }
+const errText = e => (e instanceof AppError ? e.text : String(e && e.message || e));
 async function bridge(name) {
   const r = await window.pywebview.api[name]();
-  if (r.error) throw new Error(r.error);
+  if (r.error) throw new AppError(r);
   return r.result;
 }
 function progress(bar, done, total) {
@@ -207,6 +438,7 @@ function progress(bar, done, total) {
 // -- the list of photos ----------------------------------------------------
 let photos = [];          // inspect() results, in the order added
 let busy = false;
+let lastStatus = null, lastSkipped = null, lastResults = null, lastUpdate = null;
 
 function setBusy(b) {
   busy = b;
@@ -214,12 +446,17 @@ function setBusy(b) {
   $("go").disabled = b || !photos.length;
   $("clear").disabled = $("clear2").disabled = b || !photos.length;
 }
-function status(text) { $("pick-status").textContent = text; $("pick-status2").textContent = text; }
+function status(html) { $("pick-status").innerHTML = html; $("pick-status2").innerHTML = html; }
+function showSkipped(list) {
+  lastSkipped = list && list.length ? list : null;
+  $("skipped").innerHTML = lastSkipped ? `<span class="warn">${esc(t("skipped"))}</span> ` +
+    lastSkipped.map(s => `${s.name ? `<bdi>${esc(s.name)}</bdi>: ` : ""}${esc(msg(s.code, s.params, s.reason))}`).join(" · ") : "";
+}
 
 async function addPaths(paths) {
   paths = (paths || []).filter(Boolean);
   if (!paths.length || busy) return;
-  setBusy(true); $("skipped").innerHTML = "";
+  setBusy(true); showSkipped(null);
   const skipped = [];
   try {
     const e = await call("expand", paths);
@@ -227,72 +464,78 @@ async function addPaths(paths) {
     const known = new Set(photos.map(p => p.path.toLowerCase()));
     const todo = e.files.filter(p => !known.has(p.toLowerCase()));
     for (let i = 0; i < todo.length; i++) {
-      status(`Reading ${i + 1} of ${todo.length}…`); progress($("read-bar"), i, todo.length);
+      status(th("reading", { i: i + 1, n: todo.length })); progress($("read-bar"), i, todo.length);
       try { photos.push(await call("inspect", todo[i])); }
-      catch (err) { skipped.push({ name: todo[i].split(/[\\/]/).pop(), reason: err.message }); }
+      catch (err) { skipped.push({ name: todo[i].split(/[\\/]/).pop(), reason: err.message, code: err.code, params: err.params }); }
       if (i % 10 === 9) render();
     }
-    status(todo.length ? `Added ${plural(todo.length, "photo")}.` : (e.files.length ? "Already in the list." : "No photos found there."));
-  } catch (err) { status(""); skipped.push({ name: "", reason: err.message }); }
+    status(todo.length ? esc(t("added", { photos: nPhotos(todo.length) })) : esc(t(e.files.length ? "already" : "none_found")));
+  } catch (err) { status(""); skipped.push({ name: "", reason: err.message, code: err.code, params: err.params }); }
   progress($("read-bar"), 0, 0);
-  if (skipped.length) $("skipped").innerHTML = `<span class="warn">Skipped:</span> ` +
-    skipped.map(s => `${s.name ? `<bdi>${esc(s.name)}</bdi>: ` : ""}${esc(s.reason)}`).join(" · ");
+  showSkipped(skipped);
   render(); setBusy(false);
 }
 
+function authorText(a) {
+  if (LANG !== "ar" || !AUTHOR_AR[a.k]) return `${esc(a.label)}: <bdi>${esc(a.v)}</bdi>`;
+  const key = (a.label.match(/^text '(.*)'$/) || [])[1] || "";
+  return `${esc(fill(AUTHOR_AR[a.k], { key }))}: <bdi>${esc(a.v)}</bdi>`;
+}
 function metaRows(p) {
   const rows = [];
-  if (p.camera) rows.push(["Camera", esc(p.camera)]);
-  rows.push(["Date taken", p.date ? esc(p.date) : `<span class="muted">none</span>`]);
-  if (p.software) rows.push(["Software", esc(p.software)]);
-  if (p.author.length) rows.push(["Author, comments", p.author.map(a => `<div dir="auto">${esc(a)}</div>`).join("")]);
-  rows.push(["Thumbnail", p.thumbnail ? `<b>embedded</b> <span class="muted">(a small copy of the original picture)</span>` : `<span class="muted">none</span>`]);
+  if (p.camera) rows.push([t("camera"), `<bdi>${esc(p.camera)}</bdi>`]);
+  rows.push([t("date"), p.date ? ltr(p.date) : `<span class="muted">${esc(t("none"))}</span>`]);
+  if (p.software) rows.push([t("software"), `<bdi>${esc(p.software)}</bdi>`]);
+  if (p.author_items.length) rows.push([t("author"), p.author_items.map(a => `<div>${authorText(a)}</div>`).join("")]);
+  rows.push([t("thumbnail"), p.thumbnail ? `<b>${esc(t("embedded"))}</b> <span class="muted">${esc(t("thumb_note"))}</span>` : `<span class="muted">${esc(t("none"))}</span>`]);
   const other = [];
-  if (p.xmp) other.push("XMP" + (p.xmp_fields && p.xmp_fields.length ? ` (${p.xmp_fields.join(", ")})` : ""));
-  other.push(...p.extras);
-  if (other.length) rows.push(["Also", `<div class="chips">${other.map(o => `<span>${esc(o)}</span>`).join("")}</div>`]);
-  return `<dl class="meta">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  if (p.xmp) other.push("XMP" + (p.xmp_fields && p.xmp_fields.length
+    ? ` (${p.xmp_fields.map(f => LANG === "ar" ? (XMP_AR[f] || f) : f).join(LANG === "ar" ? "، " : ", ")})` : ""));
+  other.push(...p.extra_items.map(it => itemText(it, ITEM_AR)));
+  if (other.length) rows.push([t("also"), `<div class="chips">${other.map(o => `<span>${esc(o)}</span>`).join("")}</div>`]);
+  return `<dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
 }
 function locCell(p) {
-  if (p.location) return `<span class="badge loc">Has location</span><div class="coords">${esc(p.location.text)}</div>` +
-    (p.location.altitude != null ? `<div class="muted" style="font-size:12px">altitude ${p.location.altitude} m</div>` : "") +
-    (p.location.source ? `<div class="muted" style="font-size:12px">from ${esc(p.location.source)}</div>` : "");
-  if (p.has_location) return `<span class="badge loc">Has GPS data</span><div class="muted" style="font-size:12px">no usable coordinates</div>`;
-  return `<span class="badge none">No location</span>`;
+  if (p.location) return `<span class="badge loc">${esc(t("has_location"))}</span><div class="coords" dir="ltr">${esc(p.location.text)}</div>` +
+    (p.location.altitude != null ? `<div class="small-note">${th("altitude", { m: p.location.altitude })}</div>` : "") +
+    (p.location.source ? `<div class="small-note">${th("from", { s: p.location.source })}</div>` : "");
+  if (p.has_location) return `<span class="badge loc">${esc(t("has_gps"))}</span><div class="small-note">${esc(t("no_coords"))}</div>`;
+  return `<span class="badge none">${esc(t("no_location"))}</span>`;
 }
 function render() {
   if (!photos.length) {
-    $("table").innerHTML = `<div class="empty">No photos yet. Add photos or a folder above.</div>`;
+    $("table").innerHTML = `<div class="empty">${esc(t("empty"))}</div>`;
     $("summary").textContent = "";
     setBusy(busy); return;
   }
   const withLoc = photos.filter(p => p.has_location).length;
   const dirty = photos.filter(p => !p.clean).length;
-  $("summary").innerHTML = `${plural(photos.length, "photo")} · ` +
-    (withLoc ? `<b class="bad">${withLoc} with a location</b>` : `<span class="ok">none with a location</span>`) +
-    ` · ${dirty} with hidden data`;
-  $("table").innerHTML = `<table><tr><th>Photo</th><th>Size</th><th>Dimensions</th><th>Location</th><th>Other hidden data</th><th></th></tr>` +
+  $("summary").innerHTML = `${esc(nPhotos(photos.length))} · ` +
+    (withLoc ? `<b class="bad">${th("with_loc", { n: withLoc })}</b>` : `<span class="ok">${esc(t("none_loc"))}</span>`) +
+    ` · ${th("hidden", { n: dirty })}`;
+  $("table").innerHTML = `<table><tr><th>${esc(t("th_photo"))}</th><th>${esc(t("th_size"))}</th><th>${esc(t("th_dims"))}</th><th>${esc(t("th_loc"))}</th><th>${esc(t("th_other"))}</th><th></th></tr>` +
     photos.map((p, i) => `<tr>
       <td><div class="file" dir="ltr">${esc(p.name)}</div><div class="folder" dir="ltr">${esc(p.folder)}</div></td>
-      <td class="num">${esc(p.size_text)}<div class="muted" style="font-size:12px">${esc(p.format)}${p.icc ? " · ICC" : ""}</div></td>
-      <td class="num">${p.width} × ${p.height}${p.orientation !== 1 ? `<div class="muted" style="font-size:12px">after turning upright</div>` : ""}</td>
+      <td class="num"><bdi dir="ltr">${esc(p.size_text)}</bdi><div class="small-note" dir="ltr">${esc(p.format)}${p.icc ? " · ICC" : ""}</div>
+        ${p.as_jpeg ? `<span class="badge jpg">${esc(t("saved_as_jpeg"))}</span>` : ""}</td>
+      <td class="num"><bdi dir="ltr">${p.width} × ${p.height}</bdi>${p.orientation !== 1 ? `<div class="small-note">${esc(t("after_upright"))}</div>` : ""}</td>
       <td>${locCell(p)}</td>
-      <td>${p.clean ? `<span class="badge okb">nothing found</span>` : metaRows(p)}</td>
-      <td><button class="btn small" data-remove="${i}" title="Remove from the list">×</button></td></tr>`).join("") + `</table>`;
+      <td>${p.clean ? `<span class="badge okb">${esc(t("nothing_found"))}</span>` : metaRows(p)}</td>
+      <td><button class="btn small" data-remove="${i}" title="${esc(t("remove_title"))}" aria-label="${esc(t("remove_title"))}">×</button></td></tr>`).join("") + `</table>`;
   setBusy(busy);
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-remove]");
   if (b && !busy) { photos.splice(+b.dataset.remove, 1); render(); }
 });
-const clearList = () => { if (!busy) { photos = []; $("skipped").innerHTML = ""; status(""); render(); } };
+const clearList = () => { if (!busy) { photos = []; showSkipped(null); status(""); render(); } };
 $("clear").onclick = clearList; $("clear2").onclick = clearList;
 
-$("pick-files").onclick = async () => { try { addPaths(await bridge("pick_files")); } catch (e) { status(e.message); } };
-$("pick-folder").onclick = async () => { try { const f = await bridge("pick_folder"); if (f) addPaths([f]); } catch (e) { status(e.message); } };
+$("pick-files").onclick = async () => { try { addPaths(await bridge("pick_files")); } catch (e) { status(esc(errText(e))); } };
+$("pick-folder").onclick = async () => { try { const f = await bridge("pick_folder"); if (f) addPaths([f]); } catch (e) { status(esc(errText(e))); } };
 $("pick-out").onclick = async () => {
   try { const f = await bridge("pick_folder"); if (f) { $("out-dir").value = f; document.querySelector('input[name=where][value=folder]').checked = true; } }
-  catch (e) { $("go-status").textContent = e.message; }
+  catch (e) { $("go-status").textContent = errText(e); }
 };
 $("path-add").onclick = () => { addPaths($("path-in").value.split(/\r?\n/).map(s => s.trim())); };
 $("path-in").addEventListener("keydown", e => { if (e.key === "Enter") $("path-add").click(); });
@@ -310,53 +553,76 @@ function options() {
     out_dir: folder ? $("out-dir").value.trim() : null,
   };
 }
-const HOW = { "lossless": "not re-encoded", "re-encoded": "re-encoded", "re-saved": "re-saved" };
 $("go").onclick = async () => {
   const o = options();
-  if (o.out_dir === "") { $("go-status").innerHTML = `<span class="err">Choose or type the folder to save into.</span>`; return; }
+  if (o.out_dir === "") { $("go-status").innerHTML = `<span class="err">${esc(t("choose_folder"))}</span>`; return; }
   setBusy(true);
   const results = [];
   const list = photos.slice();
   $("result-card").hidden = false; $("results").innerHTML = ""; $("result-summary").textContent = "";
   for (let i = 0; i < list.length; i++) {
-    $("go-status").textContent = `Cleaning ${i + 1} of ${list.length}…`; progress($("clean-bar"), i, list.length);
+    $("go-status").innerHTML = th("cleaning", { i: i + 1, n: list.length }); progress($("clean-bar"), i, list.length);
     try { results.push(await call("clean_one", list[i].path, o)); }
     catch (e) {
-      results.push({ name: list[i].name, error: e.message });
-      if (/output folder/.test(e.message)) break;
+      results.push({ name: list[i].name, error: e.message, code: e.code, params: e.params });
+      if (e.code === "no_out_dir") break;
     }
     renderResults(results);
   }
   progress($("clean-bar"), 0, 0);
   const good = results.filter(r => !r.error && r.verify.ok).length;
-  $("go-status").textContent = `Done: ${good} of ${list.length} saved and checked.`;
+  $("go-status").innerHTML = th("done", { good, n: list.length });
   setBusy(false);
   $("result-card").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 function renderResults(results) {
+  lastResults = results;
   const good = results.filter(r => !r.error && r.verify.ok).length;
   const before = results.reduce((s, r) => s + (r.before || 0), 0), after = results.reduce((s, r) => s + (r.after || 0), 0);
   const mb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " KB";
-  $("result-summary").innerHTML = `${good} of ${plural(results.length, "photo")} cleaned and verified` +
-    (after ? ` · ${mb(before)} → ${mb(after)}` : "");
-  $("results").innerHTML = `<table><tr><th>Photo</th><th>Clean copy</th><th>Before</th><th>After</th><th>How</th><th>Check</th></tr>` +
-    results.map(r => r.error ? `<tr><td dir="auto">${esc(r.name)}</td><td colspan="5" class="bad">${esc(r.error)}</td></tr>` : `<tr>
+  const summary = LANG === "ar" ? th("result_summary", { good, n: results.length })
+                                : fill(esc(t("result_summary")), { good: ltr(good), photos: esc(nPhotos(results.length)) });
+  $("result-summary").innerHTML = summary + (after ? ` · ${ltr(`${mb(before)} → ${mb(after)}`)}` : "");
+  $("results").innerHTML = `<table><tr><th>${esc(t("th_photo"))}</th><th>${esc(t("th_copy"))}</th><th>${esc(t("th_before"))}</th><th>${esc(t("th_after"))}</th><th>${esc(t("th_how"))}</th><th>${esc(t("th_check"))}</th></tr>` +
+    results.map(r => r.error ? `<tr><td dir="auto">${esc(r.name)}</td><td colspan="5" class="bad">${esc(msg(r.code, r.params, r.error))}</td></tr>` : `<tr>
       <td><div class="file" dir="ltr">${esc(r.name)}</div></td>
       <td><div class="file" dir="ltr">${esc(r.out_name)}</div><div class="folder" dir="ltr">${esc(r.out_path.slice(0, r.out_path.length - r.out_name.length))}</div></td>
-      <td class="num">${esc(r.before_text)}</td>
-      <td class="num">${esc(r.after_text)}<div class="muted" style="font-size:12px">${r.width} × ${r.height}</div></td>
-      <td><b>${esc(HOW[r.method] || r.method)}</b><div class="muted" style="font-size:12px">${esc(r.why)}</div></td>
-      <td>${r.verify.has_location ? `<span class="badge loc">location still there</span>` : `<span class="badge okb">No location ✓</span>`}
+      <td class="num"><bdi dir="ltr">${esc(r.before_text)}</bdi></td>
+      <td class="num"><bdi dir="ltr">${esc(r.after_text)}</bdi><div class="small-note" dir="ltr">${r.width} × ${r.height}</div></td>
+      <td><b>${esc(t("how_" + r.method))}</b><div class="small-note">${esc(r.why_items.map(w => itemText(w, WHY_AR)).join(LANG === "ar" ? "؛ " : "; "))}</div></td>
+      <td>${r.verify.has_location ? `<span class="badge loc">${esc(t("loc_still"))}</span>` : `<span class="badge okb">${esc(t("no_loc_ok"))}</span>`}
         <div style="font-size:12px;margin-top:3px">${r.verify.ok
-          ? (r.kept_date ? `only the date taken kept (${esc(r.kept_date)})` : `no metadata left`)
-          : `<span class="bad">left: ${esc(r.verify.problems.join(", "))}</span>`}</div></td></tr>`).join("") + `</table>`;
+          ? (r.kept_date ? th("only_date", { d: r.kept_date }) : esc(t("no_meta")))
+          : `<span class="bad">${esc(t("left", { list: r.verify.problem_items.map(x => itemText(x, PROBLEM_AR)).join(LANG === "ar" ? "، " : ", ") }))}</span>`}</div></td></tr>`).join("") + `</table>`;
 }
+
+// -- update check (one request, only when clicked) -----------------------------
+function showUpdate(r) {
+  lastUpdate = r;
+  const out = $("upd-out");
+  if (r === "checking") { out.textContent = t("upd_checking"); return; }
+  if (r.status === "newer") {
+    out.innerHTML = `${th("upd_newer", { v: r.latest })} <button class="linkish" id="upd-open">${esc(t("upd_open"))}</button>`;
+    $("upd-open").onclick = () => call("open_release", r.url).catch(e => { out.textContent = errText(e); });
+  } else if (r.status === "current") out.innerHTML = th("upd_current", { v: r.current });
+  else out.textContent = t("upd_" + (r.reason || "bad_response"));
+}
+$("upd").onclick = async () => {
+  $("upd").disabled = true; showUpdate("checking");
+  try { showUpdate(await call("check_update")); }
+  catch (e) { lastUpdate = null; $("upd-out").textContent = errText(e); }
+  $("upd").disabled = false;
+};
 
 // -- start ---------------------------------------------------------------------
 async function start() {
   if (!inWindow()) document.body.classList.add("browser");
-  try { const v = await call("versions"); $("ver").textContent = `baresnap ${v.baresnap} · Pillow ${v.pillow}`; }
-  catch (e) { document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="err">Could not start: ${esc(e.message)}</div>`); }
+  applyLang(initialLang());
+  try {
+    const v = await call("versions");
+    if (v.heic) document.body.classList.add("heic");
+    $("ver").textContent = `baresnap ${v.baresnap} · Pillow ${v.pillow}` + (v.libheif ? ` · libheif ${v.libheif}` : "");
+  } catch (e) { document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="err">${esc(t("start_err", { e: errText(e) }))}</div>`); }
   render();
 }
 if (TOKEN && !TOKEN.startsWith("__")) start();

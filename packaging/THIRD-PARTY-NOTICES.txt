@@ -1,0 +1,27 @@
+baresnap is MIT licensed (see LICENSE in https://github.com/RealAoss/baresnap).
+The built apps also contain these open-source components, each under its own
+licence. The LGPL libraries are included as separate, unmodified shared
+libraries (.dll on Windows, .dylib on macOS); you may replace them with your
+own builds by building baresnap from source (see the README).
+
+Python                 PSF License 2.0        https://www.python.org/
+Pillow                 MIT-CMU (HPND)         https://github.com/python-pillow/Pillow
+  (and the image libraries Pillow's wheels bundle: libjpeg-turbo, libpng,
+   libtiff, libwebp, zlib, FreeType and others, under their own permissive licences)
+pywebview              BSD-3-Clause           https://github.com/r0x0r/pywebview
+pi-heif                BSD-3-Clause           https://github.com/bigcat88/pillow_heif
+libheif                LGPL-3.0               https://github.com/strukturag/libheif
+libde265               LGPL-3.0               https://github.com/strukturag/libde265
+MinGW-w64 runtime (Windows only, used by libheif and libde265):
+  libstdc++, libgcc    GPL-3.0 with the GCC Runtime Library Exception
+                                              https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
+  libwinpthread        MIT and BSD            https://github.com/mingw-w64/mingw-w64
+
+Not included: x265 (GPL) or any other HEVC encoder. baresnap only decodes
+HEIC and never writes it.
+
+The full text of the GNU LGPL 3.0 (which builds on the GNU GPL 3.0) is at
+https://www.gnu.org/licenses/lgpl-3.0.html and https://www.gnu.org/licenses/gpl-3.0.html.
+The source code of the exact libheif and libde265 versions shipped is in those
+projects' repositories, tagged by version; the version of libheif is shown at
+the bottom of the baresnap window.

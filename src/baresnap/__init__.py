@@ -5,4 +5,4 @@ Reads EXIF (including GPS), XMP, IPTC, comments and PNG text, writes a clean
 copy next to the original, and checks the copy afterwards. Offline.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

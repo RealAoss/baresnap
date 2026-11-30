@@ -19,12 +19,13 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import __version__
-from .api import Api
+from .api import HEIC, Api
 
 TITLE = "baresnap"
 TOKEN_SLOT = "__BARESNAP_TOKEN__"
 MAX_REQUEST = 4 * 1024 * 1024  # only file paths and options travel over the bridge
-PHOTO_TYPES = ("Photos (*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.webp;*.tif;*.tiff)", "All files (*.*)")
+PHOTO_TYPES = ("Photos (*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.webp;*.tif;*.tiff"
+               + (";*.heic;*.heif;*.hif)" if HEIC else ")"), "All files (*.*)")
 
 
 def page() -> str:

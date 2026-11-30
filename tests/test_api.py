@@ -154,15 +154,19 @@ class InspectTests(Base):
         for needle in (b"Jane", b"secret", b"TRAILER", b"Photoshop", b"Exif"):
             self.assertNotIn(needle, out)
 
-    def test_heic_raw_video_are_refused(self):
-        for name in ("IMG_0001.HEIC", "a.dng", "clip.mov"):
+    def test_raw_video_and_broken_heic_are_refused(self):
+        for name, code in (("IMG_0001.HEIC", "not_photo"), ("a.dng", "raw"), ("clip.mov", "video"), ("b.avif", "avif")):
             p = os.path.join(self.dir, name)
             write(p, b"\x00" * 32)
-            with self.assertRaises(api.UserError):
+            with self.assertRaises(api.UserError) as cm:
                 api.inspect(p)
+            if api.HEIC or code != "not_photo":
+                self.assertEqual(cm.exception.code, code)
         r = api.expand([self.dir])
-        self.assertEqual(r["files"], [])
-        self.assertTrue(any("HEIC" in s["reason"] for s in r["skipped"]))
+        self.assertEqual([os.path.basename(f) for f in r["files"]], ["IMG_0001.HEIC"] if api.HEIC else [])
+        codes = {s["name"]: s["code"] for s in r["skipped"]}
+        self.assertEqual((codes["a.dng"], codes["clip.mov"]), ("raw", "video"))
+        self.assertIn("RAW", next(s["reason"] for s in r["skipped"] if s["name"] == "a.dng"))
 
     def test_not_a_photo(self):
         p = os.path.join(self.dir, "fake.jpg")
@@ -351,11 +355,19 @@ class CleanTests(Base):
 class DispatchTests(unittest.TestCase):
     def test_errors_never_raise(self):
         a = api.Api()
-        self.assertEqual(a.dispatch("nope", []), {"error": "unknown call 'nope'"})
-        self.assertIn("error", a.dispatch("inspect", ["/no/such/file.jpg"]))
-        self.assertIn("error", a.dispatch("inspect", "not a list"))
-        self.assertIn("error", a.dispatch("inspect", [1, 2, 3, 4]))
-        self.assertEqual(a.dispatch("versions", [])["result"]["baresnap"], "0.1.0")
+        self.assertEqual(a.dispatch("nope", []), {"error": "unknown call 'nope'", "code": "unknown_call",
+                                                  "params": {"name": "'nope'"}})
+        out = a.dispatch("inspect", ["/no/such/file.jpg"])
+        self.assertEqual((out["code"], out["params"]), ("not_found", {"name": "file.jpg"}))
+        self.assertEqual(a.dispatch("inspect", "not a list")["code"], "args_type")
+        self.assertEqual(a.dispatch("inspect", [1, 2, 3, 4])["code"], "bad_args")
+        self.assertEqual(a.dispatch("clean_one", ["x.jpg", {"quality": 5}])["code"], "quality_range")
+        self.assertEqual(a.dispatch("versions", [])["result"]["baresnap"], "0.2.0")
+
+    def test_every_code_has_a_message(self):
+        for code, text in api.ERRORS.items():
+            self.assertTrue(text)
+        self.assertEqual(str(api.UserError("too_many_files", n=5)), "at most 5 photos at a time")
 
 
 class ServerTests(unittest.TestCase):
