@@ -69,7 +69,7 @@ jobs:
         run: |
           mkdir out
           ditto -c -k --keepParent dist/baresnap.app out/baresnap-${{ matrix.asset }}.zip
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: baresnap-${{ matrix.asset }}
           path: out/*
@@ -82,7 +82,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           path: out
           merge-multiple: true
